@@ -1,5 +1,17 @@
 # Mason Jar Films — Site
 
+This is the live source folder for `masonjarfilms.com`.
+
+Current stack:
+
+- Static HTML/CSS/JS
+- GitHub repo: `masonjarfilms/masonjarfilms-site`
+- Hosting/deployment: Cloudflare Workers/Pages
+- Domain registrar: Squarespace, domain only
+- Contact form: Formspree
+
+Every push to `main` deploys through Cloudflare.
+
 ## File Structure
 
 ```
@@ -8,7 +20,6 @@ masonjarfilms/
 ├── films.html          ← Films
 ├── about.html          ← About
 ├── contact.html        ← Get in Touch
-├── netlify.toml        ← Hosting config
 ├── css/
 │   └── main.css        ← All styles
 ├── fonts/
@@ -21,25 +32,13 @@ masonjarfilms/
     │   ├── mjf-logo-horizontal.svg   ← Nav logo (85px tall)
     │   └── mjf-monogram.svg          ← Footer seal (40px)
     ├── images/
-    │   ├── chris-1976.jpg            ← About page top image
-    │   └── chris-austin-bw.jpg       ← About page bottom image
+    │   ├── chris-1976.jpg            ← About page top image, when added
+    │   └── chris-austin-bw.jpg       ← About page bottom image, when added
     └── video/
-        └── homepage-loop.mp4         ← 8-12 sec autoplay clip
+        └── homepage-loop.mp4         ← Final homepage autoplay clip
 ```
 
 ## Assets to Drop In
-
-### Fonts (required)
-Copy your Delicious WOFF2 files into `/fonts/`. The fallback (Libre Baskerville) 
-will load from Google Fonts until these are in place.
-
-### Logos (required)
-Copy `mjf-logo-horizontal.svg` and `mjf-monogram.svg` into `/assets/logos/`.
-Text fallbacks are built in until these are placed.
-
-### Video (home page)
-Copy your upscaled homepage clip to `/assets/video/homepage-loop.mp4`.
-The dark gradient overlay will show until the file is in place.
 
 ### Images (about page)
 - `/assets/images/chris-1976.jpg` — color still, top right
@@ -51,26 +50,26 @@ Open `films.html` and replace the embed comments with your Mediazilla iframe cod
 When an embed is added, add the class `has-embed` to the parent `.featured-film` 
 or `.grid-film` to hide the placeholder play button.
 
-## GitHub Setup
+## Current Deploy Flow
 
-1. Go to github.com → Sign Up (free account)
-2. Create a new repository named `masonjarfilms`
-3. Set to Public, no README (we have one)
-4. Follow GitHub's instructions to push this folder
+1. Edit files in this local folder.
+2. Commit changes to `main`.
+3. Push to GitHub.
+4. Cloudflare auto-deploys the site.
 
-## Netlify Setup
+There is no build step.
 
-1. Go to netlify.com → Sign Up with GitHub
-2. "Add new site" → "Import an existing project" → GitHub
-3. Select your `masonjarfilms` repo
-4. Build settings: leave all blank (static site, no build step)
-5. Deploy — your site will be live at a random `.netlify.app` URL
-6. In Netlify dashboard → Forms → configure email notification for "contact" form
+## Legacy Netlify History
 
-## Domain Migration (after site is confirmed live)
+This site briefly started on Netlify before moving to Cloudflare.
 
-1. In Netlify → Site settings → Domain management → Add custom domain → `masonjarfilms.com`
-2. In Squarespace → Domains → masonjarfilms.com → DNS Settings
-3. Update nameservers to Netlify's (shown in Netlify dashboard)
-4. Wait 24-48 hours for propagation
-5. Confirm live at masonjarfilms.com, then cancel Squarespace
+Keep this history for troubleshooting only:
+
+- Netlify was previously connected to the site/repo during the initial launch path.
+- The live site is now served through Cloudflare, not Netlify.
+- The domain remains registered at Squarespace, but Squarespace should only act as the registrar.
+- In early June 2026, stale Netlify/Squarespace routing caused confusion after Netlify credits refreshed and Netlify appeared to try to interact with the site again.
+
+If the website starts loading incorrectly again, check for old Netlify or Squarespace settings trying to control `masonjarfilms.com`. The intended live path is:
+
+`Squarespace domain registration → Cloudflare nameservers/DNS → Cloudflare Workers/Pages → GitHub main branch`

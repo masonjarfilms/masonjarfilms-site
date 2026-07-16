@@ -76,7 +76,6 @@ masonjarfilms/
 ├── films.html          ← Films (Mediazilla embeds go here)
 ├── about.html          ← About (drop photos in assets/images/)
 ├── contact.html        ← Contact (Formspree form)
-├── netlify.toml        ← Legacy — can be ignored
 ├── css/
 │   └── main.css        ← All styles
 ├── fonts/
@@ -89,7 +88,7 @@ masonjarfilms/
     │   ├── chris-1976.jpg        ← TODO: drop in
     │   └── chris-austin-bw.jpg   ← TODO: drop in
     └── video/
-        └── homepage-loop.mp4     ← Test clip in place; final TBD
+        └── homepage-loop.mp4     ← Final homepage loop
 ```
 
 ---
